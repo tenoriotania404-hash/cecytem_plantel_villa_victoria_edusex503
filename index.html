@@ -1,0 +1,50 @@
+
+<!DOCTYPE html> <!-- Indica que el documento utiliza HTML5 -->
+<html lang="es"> <!-- Inicia el documento HTML e indica que el idioma es español -->
+<head> <!-- Contiene información y configuraciones de la página -->
+  <meta charset="UTF-8"> <!-- Permite mostrar correctamente acentos y caracteres especiales -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta el ancho de la página al dispositivo -->
+  <title>Bienvenidos a EduSex</title> <!-- Establece el título que aparece en la pestaña del navegador -->
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    header {
+    height: 80px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    overflow: hidden;
+}
+
+  .logo-cecytem {
+    width: 110px;
+    height: 60px;
+    object-fit: contain;
+}
+  </style>
+  
+ <!-- Conecta el archivo CSS que define el diseño visual -->
+</head> <!-- Cierra la sección de configuración de la página -->
+
+<body class="portada-body"> <!-- Inicia el contenido visible y aplica la clase de estilos portada-body -->
+  <header class="barra"> <!-- Crea la cabecera de la página con la clase barra -->
+    <a class="logo" href="index.html">Edu<span>Sex</span></a> <img src="Logo-Cecytem.jpg" alt="Logo CECyTEM" class="logo-cecytem"> <!-- Muestra el logotipo y permite volver a index.html al hacer clic -->
+  </header> <!-- Cierra la cabecera de la página -->
+
+  <main class="portada"> <!-- Define el contenido principal de la portada -->
+    <div class="portada-contenido"> <!-- Agrupa el texto y los elementos principales de la portada -->
+      <span class="etiqueta">CECyTEM Plantel Villa Victoria · Proyecto Escolar</span> <!-- Muestra una etiqueta con el nombre del plantel y el tipo de proyecto -->
+      <h1>Bienvenidos a <span>EduSex</span> CECyTE</h1> <!-- Presenta el título principal y permite aplicar estilos especiales a EduSex -->
+      <p>Un espacio juvenil para informarte, resolver dudas y conocer opciones de apoyo sobre el embarazo adolescente y la salud sexual.</p> <!-- Presenta una breve descripción del propósito del sitio -->
+      <br><p>Integrantes:<strong> Sajami Naora Solis Carbajal, Emmanuel Valdez Sanchez, Jose Eduardo Vilchis Arriaga, Tania Tenorio Severiano, Ximena Gonzalez Dominguez.</strong></p> <!-- Inserta un salto de línea y muestra los nombres de los integrantes en negritas -->
+      <p>Grupo: <strong>503</strong></p> <!-- Muestra el grupo escolar y resalta el número en negritas -->
+      <a class="boton boton-principal" href="acceso.html">Comenzar <span aria-hidden="true"></span></a> <!-- Crea el botón que lleva a inicio.html y oculta el span vacío a los lectores de pantalla -->
+    </div> <!-- Cierra el contenedor del contenido de la portada -->
+
+    <div class="portada-fondo" role="img" aria-label="Imagen de fondo que puedes personalizar"></div> <!-- Crea un espacio para una imagen de fondo y proporciona una descripción accesible -->
+  </main> <!-- Cierra el contenido principal -->
+
+  <footer class="pie">EduSex · CECyTEM Plantel Villa Victoria</footer> <!-- Muestra el pie de página con el nombre del sitio y del plantel -->
+</body> <!-- Cierra el contenido visible de la página -->
+</html> <!-- Finaliza el documento HTML -->

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSex | Panel</title><link rel="stylesheet" href="estilos.css"></head>
+<body>
+<header class="barra"><a class="logo" href="inicio.html">Edu<span>Sex</span></a><nav class="menu"><a href="index.html" id="cerrarSesion" class="boton boton-secundario" type="button">Cerrar sesión</a></nav></header>
+<main class="panel-contenedor">
+<span class="etiqueta">ESPACIO PERSONAL</span><h1 id="tituloPanel">Mi panel EduSex</h1><p id="saludoPanel">Cargando tu cuenta...</p>
+<section id="panelUsuario" class="panel-card" hidden>
+<h2>Tu cuenta</h2><p id="correoPanel"></p><p>Desde aquí puedes consultar la información educativa.</p>
+<a href="cuestionario.html"  class="boton boton-principal" class="btn btn-success">
+  Contestar cuestionario
+</a>
+<a class="boton boton-principal" href="inicio.html">Volver</a>
+<h3>Tus evaluaciones</h3><strong id="totalIntentos">0 evaluaciones registradas</strong> <br>
+</section>
+<section id="panelAdmin" hidden>
+<div class="panel-card"><h2>Administración de contenidos</h2>
+<p>Los cambios que guardes aparecerán en la página principal de información.</p>
+<form id="formContenido" class="form-auth">
+<input type="hidden" id="contenidoId">
+<div><label for="tituloContenido">Título</label><input id="tituloContenido" maxlength="160" required></div>
+<div><label for="cuerpoContenido">Contenido</label><textarea id="cuerpoContenido" rows="6" required></textarea></div>
+<div class="acciones-contenido"><button id="guardarContenido" class="boton boton-principal" type="submit">Guardar contenido</button><button id="cancelarEdicion" class="boton boton-secundario" type="button">Limpiar</button></div>
+</form><p id="estadoContenido" class="estado-auth" role="status"></p><h3>Contenidos publicados</h3><div id="listaContenidos">Cargando...</div>
+</div>
+<div class="panel-card"><h2>Usuarios registrados</h2><div id="tablaUsuarios">Cargando...</div></div>
+<div class="panel-card"><h2>Resultados de cuestionarios</h2><div id="tablaResultados">Cargando...</div></div>
+<div class="panel-card">
+    <h2>Estadísticas e impacto</h2>
+  <p>Consulta los resultados de las evaluaciones realizadas.</p>
+  <a href="estadisticas.html" class="btn btn-success">
+    Ver estadísticas
+  </a>
+</div>
+</section>
+<p id="estadoPanel" class="estado-auth" role="status"></p>
+</main><script type="module" src="panel.js"></script>
+</body></html>

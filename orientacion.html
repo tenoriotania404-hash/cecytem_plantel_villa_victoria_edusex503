@@ -1,0 +1,655 @@
+
+<!-- Indica que el documento utiliza HTML5. -->
+<!DOCTYPE html>
+<!-- Define el idioma español. -->
+<html lang="es">
+<!-- Inicia la configuración de la página. -->
+<head>
+    <!-- Permite utilizar caracteres especiales y acentos. -->
+    <meta charset="UTF-8">
+    <!-- Adapta la página al tamaño de la pantalla. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Establece el título de la pestaña. -->
+    <title>EduSex | Chatbot de orientación</title>
+    <!-- Conecta la hoja de estilos general. -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Inicia los estilos propios del chatbot. -->
+    <style>
+        /* Define el contenedor principal del chat. */
+        .chat-wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        /* Da formato al panel del chatbot. */
+        .chat-panel { background: #ffffff; border: 1px solid #d3e9d9; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(25, 90, 50, 0.08); }
+        /* Organiza el encabezado del chat. */
+        .chat-titulo { display: flex; align-items: center; gap: 12px; padding: 18px; background: #e8f6ec; border-bottom: 1px solid #d3e9d9; }
+        /* Diseña el círculo que representa al asistente. */
+        .avatar { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: #25864d; color: white; font-size: 25px; flex-shrink: 0; }
+        /* Coloca el nombre y el estado del asistente en líneas separadas. */
+        .chat-titulo strong, .chat-titulo small { display: block; }
+        /* Da formato al texto pequeño del encabezado. */
+        .chat-titulo small { margin-top: 4px; color: #557260; font-size: 12px; }
+        /* Diseña el botón para borrar la conversación. */
+        .limpiar { margin-left: auto; padding: 9px 13px; border: 1px solid #b8d9c2; border-radius: 8px; background: white; color: #246b40; cursor: pointer; }
+        /* Define el área donde aparecen los mensajes. */
+        .mensajes { height: 300px; overflow-y: auto; padding: 18px; background: #fbfffc; }
+        /* Da formato general a los mensajes. */
+        .mensaje { max-width: 85%; width: fit-content; padding: 12px 15px; margin-bottom: 12px; border-radius: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+        /* Estiliza los mensajes del chatbot. */
+        .mensaje.bot { background: #e8f5ec; color: #244d32; border: 1px solid #d0e8d7; border-bottom-left-radius: 4px; }
+        /* Estiliza los mensajes escritos por el usuario. */
+        .mensaje.usuario { margin-left: auto; background: #25864d; color: white; border-bottom-right-radius: 4px; }
+        /* Da formato al título de la lista de preguntas. */
+        .titulo-preguntas { margin: 0; padding: 18px 18px 8px; color: #236b3d; font-size: 18px; }
+        /* Estiliza la descripción de las preguntas. */
+        .descripcion-preguntas { padding: 0 18px 12px; margin: 0; color: #617468; font-size: 14px; }
+        /* Organiza las preguntas en dos columnas. */
+        .opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-height: 350px; overflow-y: auto; padding: 12px 18px 20px; }
+        /* Da formato a los botones de las preguntas. */
+        .opciones button { width: 100%; min-height: 48px; padding: 11px; border: 1px solid #c8e3d0; border-radius: 10px; background: #f0faf3; color: #245c37; cursor: pointer; text-align: left; font-size: 13px; line-height: 1.4; transition: background 0.2s, color 0.2s; }
+        /* Cambia el color del botón al pasar el cursor. */
+        .opciones button:hover { background: #25864d; color: white; }
+        /* Organiza el campo para escribir y el botón de enviar. */
+        .chat-entrada { display: flex; gap: 10px; padding: 15px; border-top: 1px solid #d3e9d9; background: white; }
+        /* Da formato al campo donde se escribe la pregunta. */
+        .chat-entrada input { flex: 1; min-width: 0; padding: 12px; border: 1px solid #bdd8c5; border-radius: 9px; outline: none; }
+        /* Resalta el campo cuando está seleccionado. */
+        .chat-entrada input:focus { border-color: #25864d; box-shadow: 0 0 0 2px #d9f1e0; }
+        /* Diseña el botón principal para enviar preguntas. */
+        .boton-principal { padding: 12px 18px; border: none; border-radius: 9px; background: #25864d; color: white; cursor: pointer; }
+        /* Oscurece el botón principal al pasar el cursor. */
+        .boton-principal:hover { background: #196738; }
+        /* Diseña el enlace que puede dirigir a Gemini. */
+        .enlace-gemini { display: inline-block; margin: 0 0 14px 0; padding: 10px 15px; border-radius: 9px; background: #25864d; color: white; text-decoration: none; }
+        /* Da formato a la nota informativa debajo del chat. */
+        .nota-chat { margin-top: 15px; color: #607466; font-size: 13px; line-height: 1.6; }
+        /* Oculta visualmente etiquetas sin ocultarlas para lectores de pantalla. */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+        /* Aplica ajustes cuando la pantalla mide hasta 600 píxeles. */
+        @media (max-width: 600px) {
+            /* Reduce el espacio exterior en celulares. */
+            .chat-wrap { padding: 10px; }
+            /* Coloca las preguntas en una sola columna. */
+            .opciones { grid-template-columns: 1fr; max-height: 300px; padding: 10px; }
+            /* Reduce el espacio del encabezado en pantallas pequeñas. */
+            .chat-titulo { gap: 8px; padding: 12px; }
+            /* Ajusta el texto pequeño del encabezado. */
+            .chat-titulo small { max-width: 190px; line-height: 1.4; }
+            /* Reduce el tamaño del botón para limpiar. */
+            .limpiar { padding: 8px; font-size: 12px; }
+            /* Reduce el espacio del formulario en celulares. */
+            .chat-entrada { padding: 10px; }
+            /* Permite que el campo de texto use el ancho disponible. */
+            .chat-entrada input { width: 100%; }
+            /* Reduce el espacio interno del botón de enviar. */
+            .chat-entrada .boton-principal { padding: 10px; }
+            /* Ajusta la altura del área de mensajes. */
+            .mensajes { height: 280px; }
+        }/* Define los colores principales del sitio. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina espacios predeterminados y ajusta los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Configura el estilo general de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y el menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Da formato al logotipo EduSex. */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Cambia el color de la palabra Sex. */
+        .logo span {
+            color: #7bbd67;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da estilo a los enlaces del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Resalta el enlace de la página actual. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón del menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la galería. */
+        .portada {
+            background: linear-gradient(135deg, #176337, #65bd78);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Da formato al título principal. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Centra el contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Da formato a los títulos de sección. */
+        .titulo-seccion {
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        /* Centra los textos descriptivos. */
+        .descripcion {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las imágenes en dos columnas. */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* Da estilo a cada tarjeta de la galería. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva la tarjeta cuando el cursor pasa sobre ella. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Establece el tamaño y ajuste de las imágenes. */
+        .tarjeta img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            background: var(--verde-claro);
+        }
+
+        /* Acomoda el texto debajo de cada imagen. */
+        .contenido {
+            padding: 22px;
+        }
+
+        /* Da formato al número de cada imagen. */
+        .numero {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al título de cada tarjeta. */
+        .contenido h3 {
+            color: var(--verde-oscuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Mejora la lectura de los textos. */
+        .contenido p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* Presenta la información final de la galería. */
+        .mensaje-final {
+            margin-top: 35px;
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Da formato al título del mensaje final. */
+        .mensaje-final h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al pie de página. */
+        footer {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Ajusta la navegación en pantallas medianas. */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            /* Muestra el botón del menú en celulares. */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Oculta los enlaces hasta abrir el menú. */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            /* Facilita la selección de los enlaces en celulares. */
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            /* Reduce el espacio de la portada. */
+            .portada {
+                padding: 45px 18px;
+            }
+
+            /* Coloca las tarjetas en una sola columna. */
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta la altura de las imágenes para celulares. */
+            .tarjeta img {
+                height: 230px;
+            }
+
+            /* Reduce el tamaño del título. */
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            /* Reduce los espacios del contenido. */
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+        .chat-layout {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 25px;
+    align-items: center;
+    width: 100%;
+}
+
+.chat-imagen {
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.chat-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.chat-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-imagen {
+        height: 230px;
+    }
+}
+/* Texto de aviso inferior */
+
+.aviso-inferior {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto 20px;
+    padding: 15px 25px;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #356477;
+}
+
+@media (max-width: 600px) {
+    .aviso-inferior {
+        width: 95%;
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+    </style>
+<!-- Finaliza la configuración de la página. -->
+</head>
+
+<!-- Inicia el contenido visible. -->
+<body>
+    <!-- Crea la barra superior de navegación. -->
+    <header class="barra">
+        <!-- Muestra el logotipo y enlaza con la página de inicio. -->
+        <a class="logo" href="inicio.html">Edu<span>Sex</span></a>
+        <!-- Crea el botón que abre el menú en pantallas pequeñas. -->
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <!-- Agrupa los enlaces de navegación. -->
+        <ul class="menu" id="nav-links">
+
+                <li><a href="inicio.html">Embarazo adolescente</a></li>
+                <li><a href="metodos.html">Métodos <br> anticonceptivos</a></li>
+                <li><a href="mitos.html">Mitos y realidades</a></li>
+                <li><a href="centros.html">Centros de salud</a></li>
+                <li><a href="campañas.html">Campañas</a></li>
+                <li><a href="orientacion.html" class="activo">Chatbot</a></li>
+                <li><a href="galeria.html" >Galería</a></li>
+               <li><a href="cuestionario.html">Cuestionario</a></li>
+            </ul>
+             <a class="enlace-acceso" href="panel.html">Mi cuenta</a></nav>
+    </header>
+
+    <!-- Contiene el contenido principal de la página. -->
+    <main class="pagina">
+        <!-- Presenta el título y la descripción del chatbot. -->
+        <section class="cabecera-pagina">
+            <!-- Muestra una etiqueta informativa. -->
+            <span class="etiqueta">ZONA DE PREGUNTAS</span>
+            <!-- Título principal de la página. -->
+            <h1>Chatbot <span>EduSex</span></h1>
+            <!-- Explica cómo utilizar el chatbot. -->
+            <p>Selecciona una de las 50 preguntas o escribe tu propia duda.</p>
+        </section>
+
+        <!-- Agrupa el chat, las preguntas y la nota informativa. -->
+        <section class="chat-wrap">
+
+            <div class="chat-layout">
+
+                <!-- IMAGEN A LA IZQUIERDA -->
+                <div class="chat-imagen">
+                    <img src="cecyto-2.jpeg" alt="Imagen educativa de EduSex">
+                </div>
+
+                <!-- CHATBOT A LA DERECHA -->
+                <div class="chat-panel">
+
+                    <!-- Encabezado con el nombre del asistente. -->
+                    <div class="chat-titulo">
+                        <!-- Símbolo que representa al asistente. -->
+                        <div class="avatar">✳</div>
+                        <!-- Muestra el nombre y el tipo de información del asistente. -->
+                        <div>
+                            <strong>Asistente EduSex</strong>
+                            <small>Respuestas automáticas · Información educativa</small>
+                        </div>
+                        <!-- Botón que permite limpiar los mensajes. -->
+                        <button id="limpiar" class="limpiar" type="button">Limpiar</button>
+                    </div>
+
+                <!-- Área donde se muestran los mensajes de la conversación. -->
+                <div class="mensajes" id="mensajes" aria-live="polite">
+                    <!-- Mensaje inicial que aparece al abrir el chatbot. -->
+                    <div class="mensaje bot">
+                        ¡Hola! Soy el asistente EduSex. Puedes seleccionar cualquiera de las 50 preguntas o escribir tu duda. Si no conozco la respuesta, te ofreceré un enlace para consultar Gemini. No compartas datos personales.
+                    </div>
+                </div>
+
+                <!-- Contenedor de las 50 preguntas predeterminadas. -->
+                <div class="opciones" id="opciones">
+                    <!-- Pregunta 1: definición del embarazo adolescente. -->
+                    <button type="button" data-pregunta="¿Qué es el embarazo adolescente?">1. ¿Qué es el embarazo adolescente?</button>
+                    <!-- Pregunta 2: causas del embarazo adolescente. -->
+                    <button type="button" data-pregunta="¿Por qué ocurre el embarazo adolescente?">2. ¿Por qué ocurre el embarazo adolescente?</button>
+                    <!-- Pregunta 3: consecuencias del embarazo adolescente. -->
+                    <button type="button" data-pregunta="¿Qué consecuencias tiene el embarazo adolescente?">3. ¿Qué consecuencias tiene?</button>
+                    <!-- Pregunta 4: formas de prevenir un embarazo. -->
+                    <button type="button" data-pregunta="¿Cómo prevenir un embarazo?">4. ¿Cómo prevenir un embarazo?</button>
+                    <!-- Pregunta 5: tipos de métodos anticonceptivos. -->
+                    <button type="button" data-pregunta="¿Qué métodos anticonceptivos existen?">5. ¿Qué métodos anticonceptivos existen?</button>
+                    <!-- Pregunta 6: utilidad del condón. -->
+                    <button type="button" data-pregunta="¿Para qué sirve el condón?">6. ¿Para qué sirve el condón?</button>
+                    <!-- Pregunta 7: explicación del DIU. -->
+                    <button type="button" data-pregunta="¿Qué es el DIU?">7. ¿Qué es el DIU?</button>
+                    <!-- Pregunta 8: explicación del implante anticonceptivo. -->
+                    <button type="button" data-pregunta="¿Qué es el implante anticonceptivo?">8. ¿Qué es el implante anticonceptivo?</button>
+                    <!-- Pregunta 9: funcionamiento de las pastillas anticonceptivas. -->
+                    <button type="button" data-pregunta="¿Cómo funcionan las pastillas anticonceptivas?">9. ¿Cómo funcionan las pastillas?</button>
+                    <!-- Pregunta 10: información sobre anticoncepción de emergencia. -->
+                    <button type="button" data-pregunta="¿Qué es la pastilla del día siguiente?">10. ¿Qué es la pastilla del día siguiente?</button>
+                    <!-- Pregunta 11: qué hacer si se rompe el condón. -->
+                    <button type="button" data-pregunta="¿Qué hago si se rompió el condón?">11. ¿Qué hago si se rompió el condón?</button>
+                    <!-- Pregunta 12: orientación ante la posibilidad de embarazo. -->
+                    <button type="button" data-pregunta="¿Qué hago si creo que estoy embarazada?">12. ¿Qué hago si creo que estoy embarazada?</button>
+                    <!-- Pregunta 13: momento adecuado para realizar una prueba. -->
+                    <button type="button" data-pregunta="¿Cuándo hacer una prueba de embarazo?">13. ¿Cuándo hacer una prueba de embarazo?</button>
+                    <!-- Pregunta 14: significado de una prueba negativa. -->
+                    <button type="button" data-pregunta="¿Qué significa una prueba de embarazo negativa?">14. ¿Qué significa una prueba negativa?</button>
+                    <!-- Pregunta 15: significado de una prueba positiva. -->
+                    <button type="button" data-pregunta="¿Qué significa una prueba de embarazo positiva?">15. ¿Qué significa una prueba positiva?</button>
+                    <!-- Pregunta 16: posibles síntomas iniciales del embarazo. -->
+                    <button type="button" data-pregunta="¿Cuáles son los primeros síntomas del embarazo?">16. ¿Cuáles son los síntomas del embarazo?</button>
+                    <!-- Pregunta 17: posibilidad de embarazo en la primera relación sexual. -->
+                    <button type="button" data-pregunta="¿Puedo quedar embarazada la primera vez?">17. ¿Puedo quedar embarazada la primera vez?</button>
+                    <!-- Pregunta 18: posibilidad de embarazo durante la menstruación. -->
+                    <button type="button" data-pregunta="¿Puedo quedar embarazada durante la menstruación?">18. ¿Puedo quedar embarazada durante la menstruación?</button>
+                    <!-- Pregunta 19: definición de la ovulación. -->
+                    <button type="button" data-pregunta="¿Qué es la ovulación?">19. ¿Qué es la ovulación?</button>
+                    <!-- Pregunta 20: explicación del ciclo menstrual. -->
+                    <button type="button" data-pregunta="¿Qué es el ciclo menstrual?">20. ¿Qué es el ciclo menstrual?</button>
+                    <!-- Pregunta 21: posibles causas del retraso menstrual. -->
+                    <button type="button" data-pregunta="¿Qué significa un retraso menstrual?">21. ¿Qué significa un retraso menstrual?</button>
+                    <!-- Pregunta 22: definición de las infecciones de transmisión sexual. -->
+                    <button type="button" data-pregunta="¿Qué son las ITS?">22. ¿Qué son las ITS?</button>
+                    <!-- Pregunta 23: información sobre el VIH. -->
+                    <button type="button" data-pregunta="¿Qué es el VIH?">23. ¿Qué es el VIH?</button>
+                    <!-- Pregunta 24: explicación del SIDA. -->
+                    <button type="button" data-pregunta="¿Qué es el SIDA?">24. ¿Qué es el SIDA?</button>
+                    <!-- Pregunta 25: prevención de las ITS. -->
+                    <button type="button" data-pregunta="¿Cómo se previenen las ITS?">25. ¿Cómo se previenen las ITS?</button>
+                    <!-- Pregunta 26: posibles síntomas de una ITS. -->
+                    <button type="button" data-pregunta="¿Cuáles son los síntomas de una ITS?">26. ¿Cuáles son los síntomas de una ITS?</button>
+                    <!-- Pregunta 27: significado del consentimiento. -->
+                    <button type="button" data-pregunta="¿Qué es el consentimiento?">27. ¿Qué es el consentimiento?</button>
+                    <!-- Pregunta 28: orientación ante la presión sexual. -->
+                    <button type="button" data-pregunta="¿Qué hago si me presionan para tener relaciones?">28. ¿Qué hago si me presionan?</button>
+                    <!-- Pregunta 29: definición de la violencia sexual. -->
+                    <button type="button" data-pregunta="¿Qué es la violencia sexual?">29. ¿Qué es la violencia sexual?</button>
+                    <!-- Pregunta 30: consejos para hablar de sexualidad con los padres. -->
+                    <button type="button" data-pregunta="¿Cómo hablar con mis padres sobre sexualidad?">30. ¿Cómo hablar con mis padres?</button>
+                    <!-- Pregunta 31: orientación ante la vergüenza de acudir al médico. -->
+                    <button type="button" data-pregunta="¿Me da pena ir al centro de salud?">31. ¿Qué hago si me da pena ir al médico?</button>
+                    <!-- Pregunta 32: lugares donde se puede solicitar ayuda. -->
+                    <button type="button" data-pregunta="¿Dónde puedo pedir ayuda?">32. ¿Dónde puedo pedir ayuda?</button>
+                    <!-- Pregunta 33: definición de la educación sexual integral. -->
+                    <button type="button" data-pregunta="¿Qué es la educación sexual integral?">33. ¿Qué es la educación sexual?</button>
+                    <!-- Pregunta 34: explicación de la pubertad. -->
+                    <button type="button" data-pregunta="¿Qué es la pubertad?">34. ¿Qué es la pubertad?</button>
+                    <!-- Pregunta 35: normaliza las dudas sobre sexualidad. -->
+                    <button type="button" data-pregunta="¿Es normal tener dudas sobre sexualidad?">35. ¿Es normal tener dudas?</button>
+                    <!-- Pregunta 36: explica por qué no se recomienda usar dos condones a la vez. -->
+                    <button type="button" data-pregunta="¿Se pueden usar dos condones?">36. ¿Se pueden usar dos condones?</button>
+                    <!-- Pregunta 37: información sobre la caducidad del condón. -->
+                    <button type="button" data-pregunta="¿El condón tiene fecha de caducidad?">37. ¿El condón caduca?</button>
+                    <!-- Pregunta 38: diferencia entre anticoncepción y prevención de ITS. -->
+                    <button type="button" data-pregunta="¿Los anticonceptivos protegen de las ITS?">38. ¿Los anticonceptivos protegen de las ITS?</button>
+                    <!-- Pregunta 39: definición de la abstinencia. -->
+                    <button type="button" data-pregunta="¿Qué es la abstinencia?">39. ¿Qué es la abstinencia?</button>
+                    <!-- Pregunta 40: características de una relación saludable. -->
+                    <button type="button" data-pregunta="¿Qué es una relación saludable?">40. ¿Qué es una relación saludable?</button>
+                    <!-- Pregunta 41: señales de respeto en una relación. -->
+                    <button type="button" data-pregunta="¿Cómo saber si mi pareja me respeta?">41. ¿Cómo saber si mi pareja me respeta?</button>
+                    <!-- Pregunta 42: apoyo para una amiga embarazada. -->
+                    <button type="button" data-pregunta="¿Qué hago si mi amiga está embarazada?">42. ¿Qué hago si mi amiga está embarazada?</button>
+                    <!-- Pregunta 43: continuidad de los estudios durante el embarazo. -->
+                    <button type="button" data-pregunta="¿Puedo seguir estudiando si estoy embarazada?">43. ¿Puedo estudiar si estoy embarazada?</button>
+                    <!-- Pregunta 44: explicación de la paternidad responsable. -->
+                    <button type="button" data-pregunta="¿Qué es la paternidad responsable?">44. ¿Qué es la paternidad responsable?</button>
+                    <!-- Pregunta 45: información básica sobre el cuidado de un bebé. -->
+                    <button type="button" data-pregunta="¿Cómo cuidar a un bebé?">45. ¿Cómo cuidar a un bebé?</button>
+                    <!-- Pregunta 46: orientación general sobre la interrupción del embarazo. -->
+                    <button type="button" data-pregunta="¿Qué debo saber sobre la interrupción del embarazo?">46. ¿Qué debo saber sobre la interrupción del embarazo?</button>
+                    <!-- Pregunta 47: definición de la anticoncepción. -->
+                    <button type="button" data-pregunta="¿Qué es la anticoncepción?">47. ¿Qué es la anticoncepción?</button>
+                    <!-- Pregunta 48: orientación para elegir un método anticonceptivo. -->
+                    <button type="button" data-pregunta="¿Cómo elegir un método anticonceptivo?">48. ¿Cómo elegir un anticonceptivo?</button>
+                    <!-- Pregunta 49: qué hacer si se olvida una pastilla anticonceptiva. -->
+                    <button type="button" data-pregunta="¿Qué pasa si olvido una pastilla anticonceptiva?">49. ¿Qué pasa si olvido una pastilla?</button>
+                    <!-- Pregunta 50: información sobre los derechos sexuales y reproductivos. -->
+                    <button type="button" data-pregunta="¿Qué son los derechos sexuales y reproductivos?">50. ¿Qué son los derechos sexuales?</button>
+                </div>
+
+                <!-- Formulario para escribir y enviar preguntas personalizadas. -->
+                <form class="chat-entrada" id="chatForm">
+                    <!-- Etiqueta accesible para lectores de pantalla. -->
+                    <label class="sr-only" for="pregunta">Escribe tu pregunta</label>
+                    <!-- Campo donde el usuario escribe su duda. -->
+                    <input type="text" id="pregunta" maxlength="500" placeholder="Escribe tu pregunta aquí..." autocomplete="off" required>
+                    <!-- Botón que envía el formulario. -->
+                    <button class="boton-principal" type="submit">Enviar ↗</button>
+                </form>
+            </div>
+
+            <!-- Aclara los límites del chatbot y recuerda proteger los datos personales. -->
+            
+        </section>
+         <section><div class="aviso-inferior">
+        Este chatbot utiliza respuestas programadas y no
+        sustituye una consulta médica. Si no reconoce una
+        pregunta, puedes consultar Gemini. No compartas tu
+        nombre, dirección, teléfono ni otros datos personales.
+        </div></section>
+    </main>
+   
+
+    <!-- Pie de página del proyecto. -->
+    <footer class="pie">
+        Proyecto Escolar · EduSex Villa Victoria
+        <span>Información educativa general</span>
+    </footer>
+
+    <!-- Carga el JavaScript que controla el menú de navegación. -->
+    <script src="menu.js"></script>
+    <!-- Carga el JavaScript que controla las respuestas del chatbot. -->
+    <script src="chatbot.js"></script>
+<!-- Finaliza el contenido HTML. -->
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSex | Acceso</title><link rel="stylesheet" href="estilos.css"></head>
+<body>
+<header class="barra"><a class="logo" href="index.html">Edu<span>Sex</span></a><a class="menu-portada" href="index.html">Volver a portada</a></header>
+<main class="auth-wrap"><section class="auth-card">
+<span class="etiqueta">PLATAFORMA EDUCATIVA</span>
+<div id="selectorAcceso">
+<h1>Bienvenido a EduSex</h1><p>Selecciona cómo deseas ingresar.</p>
+<div class="acceso-opciones">
+<button class="boton boton-principal" id="elegirUsuario" type="button">Ingresar como usuario</button>
+<button class="boton boton-secundario" id="elegirAdmin" type="button">Acceso de administrador</button>
+</div>
+<p class="auth-ayuda">¿No tienes cuenta? <a href="#" id="irRegistro">Crear cuenta de usuario</a></p>
+</div>
+<div id="zonaFormulario" hidden>
+<h1 id="tituloAuth">Iniciar sesión</h1><p id="textoAuth">Ingresa tus datos.</p>
+<form id="formAuth" class="form-auth">
+<div id="grupoNombre" hidden><label for="nombre">Nombre</label><input id="nombre" maxlength="80" autocomplete="name"></div>
+<div><label for="correo">Correo electrónico</label><input id="correo" type="email" required autocomplete="email"></div>
+<div><label for="contrasena">Contraseña</label><input id="contrasena" type="password" required minlength="8" autocomplete="current-password"></div>
+<button class="boton boton-principal" id="btnAuth" type="submit">Entrar</button>
+</form>
+<p id="estadoAuth" class="estado-auth" role="status" aria-live="polite"></p>
+<p id="enlaceRegistro" class="auth-ayuda" hidden>¿No tienes cuenta? <a href="#" id="cambiarRegistro">Crear cuenta</a></p>
+<p id="avisoAdmin" class="auth-ayuda" hidden>Acceso privado. No existe registro público de administradores.</p>
+<p class="auth-ayuda"><a href="#" id="volverSelector">Volver a seleccionar acceso</a></p>
+</div>
+</section></main>
+<script type="module" src="auth.js"></script>
+</body></html>

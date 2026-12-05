@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<!-- Indica que el documento utiliza HTML5. -->
+<html lang="es">
+<!-- Define el español como idioma de la página. -->
+<head>
+  <!-- Contiene la configuración y los recursos del documento. -->
+  <meta charset="UTF-8">
+  <!-- Permite mostrar correctamente acentos y caracteres especiales. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Adapta el ancho de la página a la pantalla del dispositivo. -->
+  <title>EduSex | Mitos y realidades</title>
+  <!-- Establece el título que aparece en la pestaña del navegador. -->
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Conecta la página con la hoja de estilos general del sitio web. -->
+   <style>
+    /* Define los colores principales del sitio. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina espacios predeterminados y ajusta los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Configura el estilo general de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y el menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Da formato al logotipo EduSex. */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Cambia el color de la palabra Sex. */
+        .logo span {
+            color: #7bbd67;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da estilo a los enlaces del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Resalta el enlace de la página actual. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón del menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la galería. */
+        .portada {
+            background: linear-gradient(135deg, #176337, #65bd78);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Da formato al título principal. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Centra el contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Da formato a los títulos de sección. */
+        .titulo-seccion {
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        /* Centra los textos descriptivos. */
+        .descripcion {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las imágenes en dos columnas. */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* Da estilo a cada tarjeta de la galería. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva la tarjeta cuando el cursor pasa sobre ella. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Establece el tamaño y ajuste de las imágenes. */
+        .tarjeta img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            background: var(--verde-claro);
+        }
+
+        /* Acomoda el texto debajo de cada imagen. */
+        .contenido {
+            padding: 22px;
+        }
+
+        /* Da formato al número de cada imagen. */
+        .numero {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al título de cada tarjeta. */
+        .contenido h3 {
+            color: var(--verde-oscuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Mejora la lectura de los textos. */
+        .contenido p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* Presenta la información final de la galería. */
+        .mensaje-final {
+            margin-top: 35px;
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Da formato al título del mensaje final. */
+        .mensaje-final h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al pie de página. */
+        footer {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Ajusta la navegación en pantallas medianas. */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            /* Muestra el botón del menú en celulares. */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Oculta los enlaces hasta abrir el menú. */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            /* Facilita la selección de los enlaces en celulares. */
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            /* Reduce el espacio de la portada. */
+            .portada {
+                padding: 45px 18px;
+            }
+
+            /* Coloca las tarjetas en una sola columna. */
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta la altura de las imágenes para celulares. */
+            .tarjeta img {
+                height: 230px;
+            }
+
+            /* Reduce el tamaño del título. */
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            /* Reduce los espacios del contenido. */
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+   </style>
+</head>
+<body>
+  <!-- Contiene los elementos visibles de la página. -->
+  <header class="barra">
+    <!-- Crea la barra superior de navegación. -->
+    <a class="logo" href="inicio.html">Edu<span>Sex</span></a>
+    <!-- Muestra el logotipo EduSex y enlaza con inicio.html. -->
+    <!-- span permite aplicar un estilo diferente a una parte del logotipo. -->
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <!-- Crea el botón para abrir el menú en dispositivos pequeños. -->
+    <!-- aria-label proporciona un nombre accesible al botón. -->
+    <!-- aria-expanded indica inicialmente que el menú está cerrado. -->
+    <ul class="menu" id="nav-links">
+
+                <li><a href="inicio.html">Embarazo adolescente</a></li>
+                <li><a href="metodos.html">Métodos <br> anticonceptivos</a></li>
+                <li><a href="mitos.html" class="activo">Mitos y realidades</a></li>
+                <li><a href="centros.html">Centros de salud</a></li>
+                <li><a href="campañas.html">Campañas</a></li>
+                <li><a href="orientacion.html">Chatbot</a></li>
+                <li><a href="galeria.html" >Galería</a></li>
+               <li><a href="cuestionario.html">Cuestionario</a></li>
+            </ul>
+             <a class="enlace-acceso" href="panel.html">Mi cuenta</a></nav>
+  </header>
+  <!-- Finaliza la barra superior. -->
+  <main class="pagina">
+    <!-- Contiene el contenido principal de la página. -->
+    <section class="cabecera-pagina">
+      <!-- Presenta el encabezado de la sección. -->
+      <span class="etiqueta">APRENDE Y COMPRUEBA</span>
+      <!-- Muestra una etiqueta que identifica el tema. -->
+      <h1>Mitos y <span>realidades</span></h1>
+      <!-- Define el título principal. -->
+      <!-- span permite dar un estilo especial a la palabra realidades. -->
+      <p>Identifica ideas equivocadas y conoce información que puede ayudarte a tomar decisiones informadas.</p>
+      <!-- Explica el propósito educativo de la página. -->
+    </section>
+    <!-- Finaliza el encabezado. -->
+    <section class="rejilla-mitos">
+      <!-- Organiza las tarjetas de mitos y realidades en una cuadrícula. -->
+      <article class="tarjeta">
+        <!-- Primera tarjeta informativa. -->
+        <span class="rotulo mito">MITO</span>
+        <!-- Identifica la afirmación como un mito. -->
+        <h2>“La primera vez no puede haber embarazo”.</h2>
+        <!-- Presenta la creencia equivocada que se analizará. -->
+        <p>Un embarazo sí puede ocurrir la primera vez que hay relaciones sexuales con posibilidad de fecundación.</p>
+        <!-- Explica la información correcta sobre la posibilidad de embarazo. -->
+        <div class="respuesta">
+          <!-- Agrupa la explicación final de la tarjeta. -->
+          <strong>Realidad</strong>
+          <!-- Resalta la palabra que introduce la corrección. -->
+          La prevención es importante desde el inicio.
+          <!-- Presenta el mensaje educativo principal. -->
+        </div>
+      </article>
+      <!-- Finaliza la primera tarjeta. -->
+      <article class="tarjeta">
+        <!-- Segunda tarjeta informativa. -->
+        <span class="rotulo realidad">REALIDAD</span>
+        <!-- Identifica la afirmación como una realidad. -->
+        <h2>“El condón ayuda a reducir riesgos”.</h2>
+        <!-- Presenta la afirmación sobre el uso del condón. -->
+        <p>Usado correctamente y de manera constante, reduce el riesgo de embarazo y de muchas infecciones de transmisión sexual.</p>
+        <!-- Explica los beneficios del uso correcto y constante del condón. -->
+        <div class="respuesta">
+          <!-- Agrupa el recordatorio de la tarjeta. -->
+          <strong>Recuerda</strong>
+          <!-- Resalta el texto introductorio. -->
+          Ningún método ofrece protección absoluta.
+          <!-- Recuerda que ningún método es completamente infalible. -->
+        </div>
+      </article>
+      <!-- Finaliza la segunda tarjeta. -->
+      <article class="tarjeta">
+        <!-- Tercera tarjeta informativa. -->
+
+        <span class="rotulo mito">MITO</span>
+        <!-- Identifica la afirmación como un mito. -->
+        <h2>“Se puede saber si alguien tiene una ITS por su apariencia”.</h2>
+        <!-- Presenta una creencia relacionada con las infecciones de transmisión sexual. -->
+        <p>Muchas ITS no presentan síntomas visibles, por lo que la apariencia no permite saber si una persona tiene una infección.</p>
+        <!-- Explica por qué la apariencia no permite confirmar una ITS. -->
+        <div class="respuesta">
+          <!-- Agrupa la conclusión de la tarjeta. -->
+          <strong>Realidad</strong>
+          <!-- Resalta la palabra que introduce la información correcta. -->
+          Las pruebas y la orientación de salud son importantes.
+          <!-- Recomienda recurrir a servicios de salud. -->
+        </div>
+      </article>
+      <!-- Finaliza la tercera tarjeta. -->
+      <article class="tarjeta">
+        <!-- Cuarta tarjeta informativa. -->
+        <span class="rotulo mito">MITO</span>
+        <!-- Identifica la afirmación como un mito. -->
+        <h2>“Si mi pareja insiste, tengo que aceptar”.</h2>
+        <!-- Presenta una creencia equivocada sobre el consentimiento. -->
+        <p>Nadie debe presionar a otra persona para tener contacto sexual.</p>
+        <!-- Explica la importancia de respetar los límites personales. -->
+        <div class="respuesta">
+          <!-- Agrupa la explicación final. -->
+          <strong>Realidad</strong>
+          <!-- Resalta el término que introduce la corrección. -->
+          El consentimiento debe ser libre y puede retirarse en cualquier momento.
+          <!-- Explica que el consentimiento debe ser voluntario y reversible. -->
+        </div>
+      </article>
+      <!-- Finaliza la cuarta tarjeta. -->
+
+      <article class="tarjeta">
+        <!-- Quinta tarjeta informativa. -->
+
+        <span class="rotulo realidad">REALIDAD</span>
+        <!-- Identifica la afirmación como una realidad. -->
+
+        <h2>“Hay diferentes métodos anticonceptivos”.</h2>
+        <!-- Presenta una afirmación sobre las opciones anticonceptivas. -->
+
+        <p>Existen condones, pastillas, implantes, inyecciones y dispositivos intrauterinos, entre otros.</p>
+        <!-- Menciona algunos métodos anticonceptivos disponibles. -->
+
+        <div class="respuesta">
+          <!-- Agrupa la recomendación de la tarjeta. -->
+
+          <strong>Recuerda</strong>
+          <!-- Resalta el texto introductorio. -->
+
+          El personal de salud puede explicar beneficios y posibles efectos.
+          <!-- Recomienda recibir orientación profesional. -->
+        </div>
+      </article>
+      <!-- Finaliza la quinta tarjeta. -->
+
+      <article class="tarjeta">
+        <!-- Sexta tarjeta informativa. -->
+
+        <span class="rotulo realidad">REALIDAD</span>
+        <!-- Identifica la afirmación como una realidad. -->
+
+        <h2>“Una adolescente embarazada necesita apoyo”.</h2>
+        <!-- Presenta una afirmación sobre el apoyo durante el embarazo adolescente. -->
+
+        <p>La atención médica oportuna, el acompañamiento emocional y el apoyo escolar pueden ser importantes.</p>
+        <!-- Describe distintos tipos de apoyo que pueden ser necesarios. -->
+
+        <div class="respuesta">
+          <!-- Agrupa el mensaje final de la tarjeta. -->
+
+          <strong>Recuerda</strong>
+          <!-- Resalta la palabra introductoria. -->
+
+          Merece respeto y no discriminación.
+          <!-- Promueve el respeto hacia las adolescentes embarazadas. -->
+        </div>
+      </article>
+      <!-- Finaliza la sexta tarjeta. -->
+    </section>
+    <!-- Finaliza la cuadrícula de mitos y realidades. -->
+
+    <div class="centrado">
+      <!-- Centra el botón que dirige al usuario a otra sección. -->
+
+      <a class="boton boton-principal" href="orientacion.html">Tengo más dudas</a>
+      <!-- Enlace con apariencia de botón que abre la página del chatbot. -->
+    </div>
+  </main>
+  <!-- Finaliza el contenido principal. -->
+
+  <footer class="pie">
+    <!-- Crea el pie de página del sitio web. -->
+
+    Proyecto Escolar · EduSex Villa Victoria
+    <!-- Identifica el proyecto escolar. -->
+
+    <span>Información educativa general</span>
+    <!-- Indica que el contenido tiene fines educativos. -->
+  </footer>
+  <!-- Finaliza el pie de página. -->
+
+  <script src="menu.js"></script>
+  <!-- Carga el archivo JavaScript que controla el menú de navegación. -->
+
+</body>
+<!-- Finaliza el contenido visible del documento. -->
+
+</html>
+<!-- Cierra el documento HTML. -->

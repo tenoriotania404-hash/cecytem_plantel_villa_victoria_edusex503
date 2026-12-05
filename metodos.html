@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Métodos anticonceptivos | EduSex</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /* Configura los colores y estilos generales de la página. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina márgenes y ajusta el tamaño de los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Define la letra, el fondo y el color de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y los enlaces del menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .logo{font:800 1.7rem Manrope,sans-serif;letter-spacing:-1px}.logo span{color:var(--azul)}
+        /* Cambia el color de la parte Sex del logotipo. */
+        .logo span {
+            color: #7ba46f;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da formato a cada enlace del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Cambia el color cuando el usuario pasa el cursor. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón de menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la página. */
+        .portada {
+            background: linear-gradient(135deg, #f9f9f9, #fcfffd);
+            color: rgb(0, 0, 0);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Ajusta el título principal de la portada. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Da formato al contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 20px 60px;
+        }
+
+        /* Presenta los avisos informativos. */
+        .aviso {
+            background: #fff8df;
+            border-left: 5px solid #e7b84a;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+        }
+
+        /* Da estilo a los títulos de las secciones. */
+        .titulo-seccion {
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin: 35px 0 10px;
+            text-align: center;
+        }
+
+        /* Centra los textos introductorios. */
+        .descripcion-seccion {
+            max-width: 850px;
+            margin: 0 auto 25px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las tarjetas en una cuadrícula adaptable. */
+        .contenedor-metodos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        /* Da formato a cada tarjeta de método anticonceptivo. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva ligeramente la tarjeta al pasar el cursor. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Da un tamaño uniforme a las imágenes. */
+        .tarjeta img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background: var(--verde-claro);
+        }
+
+        /* Organiza la información de cada tarjeta. */
+        .contenido-tarjeta {
+            padding: 20px;
+        }
+
+        /* Da estilo al nombre de cada método. */
+        .contenido-tarjeta h3 {
+            color: var(--verde-oscuro);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        /* Separa los apartados informativos. */
+        .contenido-tarjeta p {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        /* Resalta las etiquetas de información. */
+        .etiqueta {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+        }
+
+        /* Organiza las ventajas y limitaciones. */
+        .contenido-tarjeta ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        /* Da formato a las etiquetas de categoría. */
+        .categoria {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            border-radius: 30px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Presenta las recomendaciones de salud. */
+        .recomendacion {
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        /* Da formato al título de recomendaciones. */
+        .recomendacion h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 12px;
+        }
+
+        /* Separa los puntos de las recomendaciones. */
+        .recomendacion ul {
+            padding-left: 22px;
+        }
+
+        /* Destaca el apartado del preservativo. */
+        .condon-destacado {
+            background: white;
+            border: 2px solid #8bc89a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        /* Organiza los enlaces a fuentes informativas. */
+        .fuentes {
+            background: white;
+            border: 1px solid var(--borde);
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 30px;
+        }
+
+        /* Da formato a los enlaces de las fuentes. */
+        .fuentes a {
+            color: var(--verde-oscuro);
+            overflow-wrap: anywhere;
+        }
+
+        /* Da estilo al pie de página. */
+      
+
+        /* Ajusta las tarjetas para tabletas y pantallas medianas. */
+        @media (max-width: 950px) {
+            .contenedor-metodos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            .portada {
+                padding: 45px 18px;
+            }
+
+            .contenedor-metodos {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+        /* Define los colores principales del sitio. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina espacios predeterminados y ajusta los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Configura el estilo general de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y el menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Da formato al logotipo EduSex. */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Cambia el color de la palabra Sex. */
+        .logo span {
+            color: #7bbd67;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da estilo a los enlaces del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Resalta el enlace de la página actual. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón del menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la galería. */
+        .portada {
+            background: linear-gradient(135deg, #176337, #65bd78);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Da formato al título principal. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Centra el contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Da formato a los títulos de sección. */
+        .titulo-seccion {
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        /* Centra los textos descriptivos. */
+        .descripcion {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las imágenes en dos columnas. */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* Da estilo a cada tarjeta de la galería. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva la tarjeta cuando el cursor pasa sobre ella. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Establece el tamaño y ajuste de las imágenes. */
+        .tarjeta img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            background: var(--verde-claro);
+        }
+
+        /* Acomoda el texto debajo de cada imagen. */
+        .contenido {
+            padding: 22px;
+        }
+
+        /* Da formato al número de cada imagen. */
+        .numero {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al título de cada tarjeta. */
+        .contenido h3 {
+            color: var(--verde-oscuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Mejora la lectura de los textos. */
+        .contenido p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* Presenta la información final de la galería. */
+        .mensaje-final {
+            margin-top: 35px;
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Da formato al título del mensaje final. */
+        .mensaje-final h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al pie de página. */
+        footer {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Ajusta la navegación en pantallas medianas. */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            /* Muestra el botón del menú en celulares. */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Oculta los enlaces hasta abrir el menú. */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            /* Facilita la selección de los enlaces en celulares. */
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            /* Reduce el espacio de la portada. */
+            .portada {
+                padding: 45px 18px;
+            }
+
+            /* Coloca las tarjetas en una sola columna. */
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta la altura de las imágenes para celulares. */
+            .tarjeta img {
+                height: 230px;
+            }
+
+            /* Reduce el tamaño del título. */
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            /* Reduce los espacios del contenido. */
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de navegación principal de EduSex. -->
+    <header class="barra">
+        <a class="logo" href="inicio.html">Edu<span>Sex</span></a>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+            <!-- Enlaces para recorrer las páginas del sitio. -->
+             <ul class="menu" id="nav-links">
+
+                <li><a href="inicio.html">Embarazo adolescente</a></li>
+                <li><a href="metodos.html" class="activo">Métodos <br> anticonceptivos</a></li>
+                <li><a href="mitos.html">Mitos y realidades</a></li>
+                <li><a href="centros.html">Centros de salud</a></li>
+                <li><a href="campañas.html">Campañas</a></li>
+                <li><a href="orientacion.html">Chatbot</a></li>
+                <li><a href="galeria.html" >Galería</a></li>
+               <li><a href="cuestionario.html">Cuestionario</a></li>
+            </ul>
+             <a class="enlace-acceso" href="panel.html">Mi cuenta</a></nav>
+    </header>
+
+    <!-- Portada con el título y la introducción del tema. -->
+    <main  class="pagina">
+      <section >
+          <h1>Métodos anticonceptivos</h1>
+
+      </section>
+
+    <!-- Contenido informativo principal. -->
+
+
+        <!-- Aviso para recordar la importancia de informarse. -->
+        <div class="aviso">
+            <strong>¡Infórmate y cuida tu salud!</strong>
+            Los métodos anticonceptivos ayudan a prevenir embarazos.
+            No todos protegen contra las infecciones de transmisión sexual
+            (ITS). El preservativo es el método anticonceptivo que también
+            ayuda a reducir el riesgo de muchas ITS cuando se utiliza
+            correctamente.
+        </div>
+
+        <!-- Explicación general de los métodos. -->
+        <section>
+            <h2 class="titulo-seccion">¿Qué son los métodos anticonceptivos?</h2>
+
+            <p class="descripcion-seccion">
+                Son métodos, dispositivos o medicamentos que ayudan a prevenir
+                un embarazo. Existen opciones temporales, de larga duración
+                y permanentes. Su eficacia, forma de uso, ventajas y posibles
+                efectos secundarios dependen de cada método.
+            </p>
+        </section>
+
+        <!-- Métodos de barrera. -->
+        <section>
+            <h2 class="titulo-seccion">1. Métodos de barrera</h2>
+
+            <p class="descripcion-seccion">
+                Impiden que los espermatozoides lleguen al óvulo.
+                Algunos también ayudan a prevenir infecciones de transmisión sexual.
+            </p>
+
+            <div class="contenedor-metodos">
+
+                <!-- Información del preservativo externo. -->
+                <article class="tarjeta">
+                    <img
+                        src="condon.jpg"
+                        alt="Imagen ilustrativa relacionada con la salud"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método de barrera</span>
+
+                        <h3>Preservativo externo o condón masculino</h3>
+
+                        <p>
+                            Es una funda delgada que se coloca sobre el pene
+                            antes del contacto sexual. Ayuda a evitar que el
+                            semen entre en la vagina.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Es accesible y generalmente económico.</li>
+                            <li>No contiene hormonas.</li>
+                            <li>Ayuda a reducir el riesgo de muchas ITS y del VIH.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            se utiliza uno nuevo en cada relación sexual.
+                            Debe revisarse la fecha de caducidad y seguir
+                            las instrucciones del empaque.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del preservativo interno. -->
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=800&q=80"
+                        alt="Imagen ilustrativa de educación y salud"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método de barrera</span>
+
+                        <h3>Preservativo interno</h3>
+
+                        <p>
+                            Es una funda flexible que se coloca dentro de la
+                            vagina antes de la relación sexual. Forma una
+                            barrera que dificulta el paso de los espermatozoides.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No utiliza hormonas.</li>
+                            <li>Puede ayudar a reducir el riesgo de ITS.</li>
+                            <li>Permite que la persona que lo usa controle su colocación.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            debe utilizarse siguiendo las instrucciones.
+                            No se recomienda usarlo al mismo tiempo que
+                            un preservativo externo, porque la fricción
+                            puede provocar desplazamientos o roturas.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del diafragma. -->
+                <article class="tarjeta">
+                    <img
+                        src="diafragma.jpg"
+                        alt="Imagen ilustrativa de atención médica"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método de barrera</span>
+
+                        <h3>Diafragma</h3>
+
+                        <p>
+                            Es un dispositivo flexible que se coloca dentro
+                            de la vagina para cubrir el cuello uterino e
+                            impedir el paso de los espermatozoides.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No contiene hormonas.</li>
+                            <li>Se utiliza solamente cuando se necesita.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            su eficacia depende del uso correcto y puede
+                            requerir espermicida. No protege contra las ITS.
+                            Es recomendable recibir orientación médica
+                            para aprender a utilizarlo.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Métodos hormonales. -->
+        <section>
+            <h2 class="titulo-seccion">2. Métodos hormonales</h2>
+
+            <p class="descripcion-seccion">
+                Utilizan hormonas para evitar la ovulación, espesar el moco
+                cervical o producir otros cambios que dificultan un embarazo.
+                No protegen contra las infecciones de transmisión sexual.
+            </p>
+
+            <div class="contenedor-metodos">
+
+                <!-- Información de las pastillas anticonceptivas. -->
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=800&q=80"
+                        alt="Imagen ilustrativa de medicamentos"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método hormonal</span>
+
+                        <h3>Pastillas anticonceptivas</h3>
+
+                        <p>
+                            Son medicamentos que se toman por vía oral.
+                            Existen pastillas combinadas y pastillas que
+                            contienen solamente progestágeno.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Son reversibles.</li>
+                            <li>Algunas pueden ayudar a regular el periodo menstrual.</li>
+                            <li>No requieren un procedimiento para colocarse.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            deben tomarse según las indicaciones.
+                            El tipo adecuado depende de la salud y las
+                            necesidades de cada persona.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información de la inyección anticonceptiva. -->
+                <article class="tarjeta">
+                    <img
+                        src="inyeccion.jpg"
+                        alt="Imagen ilustrativa de una consulta de salud"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método hormonal</span>
+
+                        <h3>Inyección anticonceptiva</h3>
+
+                        <p>
+                            Consiste en una inyección con hormonas que
+                            previene el embarazo durante un periodo
+                            determinado, según el producto utilizado.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No es necesario tomar una pastilla diariamente.</li>
+                            <li>Es reversible.</li>
+                            <li>Puede disminuir el sangrado menstrual en algunas personas.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            debe aplicarse en las fechas indicadas.
+                            Puede producir cambios en el sangrado y,
+                            según el tipo, retrasar el regreso de la fertilidad.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del parche anticonceptivo. -->
+                <article class="tarjeta">
+                    <img
+                        src="parche.jpg"
+                        alt="Imagen ilustrativa de productos para la salud"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método hormonal</span>
+
+                        <h3>Parche anticonceptivo</h3>
+
+                        <p>
+                            Es un parche que se coloca sobre la piel y
+                            libera hormonas que ayudan a prevenir el embarazo.
+                            Se cambia siguiendo las instrucciones del producto.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No necesita tomarse diariamente.</li>
+                            <li>Es reversible.</li>
+                            <li>Puede facilitar el seguimiento del método.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            no es adecuado para todas las personas.
+                            Los métodos con estrógeno necesitan una valoración
+                            de los posibles riesgos y contraindicaciones.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del anillo vaginal. -->
+                <article class="tarjeta">
+                    <img
+                        src="anillo.jpg"
+                        alt="Imagen ilustrativa de salud reproductiva"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método hormonal</span>
+
+                        <h3>Anillo vaginal</h3>
+
+                        <p>
+                            Es un anillo flexible que se coloca dentro de
+                            la vagina y libera hormonas para prevenir el embarazo.
+                            El tiempo de uso depende del producto.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No requiere una toma diaria.</li>
+                            <li>Es reversible.</li>
+                            <li>Puede ayudar a regular el sangrado menstrual.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            hay que seguir las instrucciones de colocación
+                            y cambio. No protege contra las ITS.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del implante subdérmico. -->
+                <article class="tarjeta">
+                    <img
+                        src="implante.jpg"
+                        alt="Imagen ilustrativa de una consulta médica"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Larga duración</span>
+
+                        <h3>Implante subdérmico</h3>
+
+                        <p>
+                            Es una pequeña varilla que un profesional de
+                            salud coloca debajo de la piel del brazo.
+                            Libera una hormona que previene el embarazo.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Es muy eficaz.</li>
+                            <li>Funciona durante varios años, según el producto.</li>
+                            <li>No requiere recordar una pastilla diaria.</li>
+                            <li>La fertilidad suele regresar después de retirarlo.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            requiere colocación y retiro por personal capacitado.
+                            Puede ocasionar cambios en el sangrado menstrual.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Métodos intrauterinos. -->
+        <section>
+            <h2 class="titulo-seccion">3. Dispositivos intrauterinos</h2>
+
+            <p class="descripcion-seccion">
+                Son dispositivos pequeños que un profesional de salud coloca
+                dentro del útero. Proporcionan anticoncepción de larga duración
+                y son reversibles.
+            </p>
+
+            <div class="contenedor-metodos">
+
+                <!-- Información del DIU de cobre. -->
+                <article class="tarjeta">
+                    <img
+                        src="diu.jpg"
+                        alt="Imagen ilustrativa de servicios de salud"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Sin hormonas</span>
+
+                        <h3>DIU de cobre</h3>
+
+                        <p>
+                            Es un pequeño dispositivo que contiene cobre.
+                            Este dificulta el movimiento y la función de
+                            los espermatozoides, evitando la fecundación.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Es muy eficaz.</li>
+                            <li>No contiene hormonas.</li>
+                            <li>Puede durar varios años, según el dispositivo.</li>
+                            <li>La fertilidad regresa después de retirarlo.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            puede aumentar el sangrado o los cólicos menstruales,
+                            especialmente al principio. Lo coloca y retira
+                            personal de salud capacitado.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información del DIU hormonal. -->
+                <article class="tarjeta">
+                    <img
+                        src="diuh.jpg"
+                        alt="Imagen ilustrativa de atención médica"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Con hormona</span>
+
+                        <h3>DIU hormonal</h3>
+
+                        <p>
+                            Es un dispositivo colocado dentro del útero
+                            que libera una hormona llamada progestágeno.
+                            Espesa el moco cervical y ayuda a prevenir
+                            el embarazo.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Es muy eficaz.</li>
+                            <li>Funciona durante varios años, según el producto.</li>
+                            <li>Puede disminuir el sangrado y los cólicos.</li>
+                            <li>Es reversible.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            durante los primeros meses puede producir
+                            sangrado irregular. No protege contra las ITS.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Métodos de emergencia y basados en la fertilidad. -->
+        <section>
+            <h2 class="titulo-seccion">4. Otros métodos anticonceptivos</h2>
+
+            <p class="descripcion-seccion">
+                Existen otras opciones que pueden utilizarse en situaciones
+                específicas o que dependen de conocer el ciclo menstrual.
+            </p>
+
+            <div class="contenedor-metodos">
+
+                <!-- Información sobre la anticoncepción de emergencia. -->
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=800&q=80"
+                        alt="Imagen ilustrativa de medicamentos"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Emergencia</span>
+
+                        <h3>Pastilla anticonceptiva de emergencia</h3>
+
+                        <p>
+                            Se utiliza después de una relación sexual sin
+                            protección o cuando falla un método anticonceptivo.
+                            Su eficacia depende del tipo y del tiempo transcurrido.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>Puede reducir el riesgo de embarazo después de una falla.</li>
+                            <li>Existen opciones que se deben usar lo antes posible.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            no interrumpe un embarazo ya establecido y no
+                            protege las relaciones sexuales posteriores.
+                            No sustituye un método anticonceptivo regular.
+                            Consulta cuanto antes a un profesional de salud.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información de los métodos naturales. -->
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80"
+                        alt="Calendario para registrar el ciclo menstrual"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Conocimiento del ciclo</span>
+
+                        <h3>Métodos basados en la fertilidad</h3>
+
+                        <p>
+                            Consisten en identificar los días fértiles
+                            mediante el seguimiento del ciclo menstrual
+                            y señales corporales, como el moco cervical
+                            o la temperatura basal.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No requieren hormonas ni dispositivos.</li>
+                            <li>Ayudan a conocer el ciclo menstrual.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            requieren aprendizaje y seguimiento constante.
+                            Su eficacia depende del método y del uso correcto.
+                            No protegen contra las ITS.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Información sobre la esterilización. -->
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80"
+                        alt="Imagen ilustrativa de un entorno médico"
+                        loading="lazy">
+
+                    <div class="contenido-tarjeta">
+                        <span class="categoria">Método permanente</span>
+
+                        <h3>Esterilización</h3>
+
+                        <p>
+                            Incluye procedimientos médicos como la vasectomía
+                            y la oclusión de las trompas de Falopio, que buscan
+                            prevenir permanentemente un embarazo.
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Ventajas:</span>
+                        </p>
+
+                        <ul>
+                            <li>No requiere uso diario.</li>
+                            <li>Es muy eficaz.</li>
+                        </ul>
+
+                        <p>
+                            <span class="etiqueta">Importante:</span>
+                            está pensada como una opción permanente.
+                            Debe tomarse una decisión informada con orientación
+                            médica. La vasectomía no ofrece protección inmediata;
+                            se necesita confirmar su eficacia con el análisis
+                            indicado por el profesional de salud.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Información especial sobre la prevención de las ITS. -->
+        <section class="condon-destacado">
+            <h2 class="titulo-seccion">¿Cuál protege contra las ITS?</h2>
+
+            <p>
+                Los preservativos externos e internos ayudan a reducir
+                el riesgo de muchas infecciones de transmisión sexual,
+                incluido el VIH, cuando se utilizan correctamente.
+                Otros métodos, como las pastillas, el implante y el DIU,
+                previenen embarazos, pero no protegen contra las ITS.
+            </p>
+
+            <p>
+                Para reducir riesgos, es importante utilizar preservativos
+                correctamente, realizarse pruebas cuando corresponda y
+                solicitar orientación médica si existe alguna preocupación.
+            </p>
+        </section>
+
+        <!-- Consejos para elegir un método anticonceptivo. -->
+        <section class="recomendacion">
+            <h2>Consejos importantes</h2>
+
+            <ul>
+                <li>
+                    Infórmate sobre las ventajas, limitaciones y posibles
+                    efectos secundarios de cada método.
+                </li>
+
+                <li>
+                    Consulta a un profesional de salud para elegir una opción
+                    adecuada a tus necesidades y antecedentes médicos.
+                </li>
+
+                <li>
+                    Los métodos de larga duración, como el implante y el DIU,
+                    son muy eficaces porque no dependen de recordar una toma diaria.
+                </li>
+
+                <li>
+                    Ningún método anticonceptivo es completamente eficaz
+                    en todas las circunstancias. La eficacia depende del método
+                    y de su uso.
+                </li>
+
+                <li>
+                    Si hubo una relación sexual sin protección o una falla
+                    anticonceptiva, solicita orientación cuanto antes sobre
+                    la anticoncepción de emergencia.
+                </li>
+
+                <li>
+                    Recuerda que la decisión debe ser informada, voluntaria
+                    y respetar tus derechos.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Fuentes confiables para consultar información adicional. -->
+        <section class="fuentes">
+            <h2>Fuentes de información</h2>
+
+            <p>
+                Para conocer más sobre los métodos anticonceptivos,
+                consulta fuentes oficiales de salud:
+            </p>
+
+            <ul>
+                <li>
+                    <a
+                        href="https://www.who.int/es/news/item/23-09-2026-who-expands-safe-options-for-contraception"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Organización Mundial de la Salud (OMS): anticoncepción
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="https://www.gob.mx/salud"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Secretaría de Salud de México
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="https://www.imss.gob.mx/salud-en-linea"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        IMSS: información y orientación de salud
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="https://www.reproduccionasistida.org/metodos-anticonceptivos/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Métodos anticonceptivos
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Pie de página del sitio web. -->
+    <footer class="pie">Proyecto Escolar Comunitario · EduSex Villa Victoria <span>Información educativa general</span></footer>
+
+    <!-- Controla la apertura y el cierre del menú en celulares. -->
+    <script>
+        // Obtiene el botón que abre el menú.
+        const botonMenu = document.getElementById("menu-toggle");
+
+        // Obtiene la lista de enlaces de navegación.
+        const enlacesMenu = document.getElementById("nav-links");
+
+        // Abre o cierra el menú cuando se presiona el botón.
+        botonMenu.addEventListener("click", () => {
+            // Cambia la visibilidad del menú.
+            const abierto = enlacesMenu.classList.toggle("mostrar");
+
+            // Actualiza el estado accesible del botón.
+            botonMenu.setAttribute("aria-expanded", abierto);
+
+            // Cambia el símbolo según el estado del menú.
+            botonMenu.textContent = abierto ? "✕" : "☰";
+        });
+
+        // Cierra el menú después de seleccionar un enlace.
+        enlacesMenu.querySelectorAll("a").forEach((enlace) => {
+            enlace.addEventListener("click", () => {
+                // Oculta el menú en pantallas pequeñas.
+                enlacesMenu.classList.remove("mostrar");
+
+                // Indica que el menú está cerrado.
+                botonMenu.setAttribute("aria-expanded", "false");
+
+                // Restablece el símbolo del botón.
+                botonMenu.textContent = "☰";
+            });
+        });
+    </script>
+     <script src="menu.js"></script>
+
+</body>
+</html>

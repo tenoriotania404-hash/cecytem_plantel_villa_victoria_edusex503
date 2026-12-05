@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EduSex | Campañas</title><link rel="stylesheet" href="estilos.css">
+<style>
+    /* Define los colores principales del sitio. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina espacios predeterminados y ajusta los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Configura el estilo general de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y el menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Da formato al logotipo EduSex. */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Cambia el color de la palabra Sex. */
+        .logo span {
+            color: #7bbd67;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da estilo a los enlaces del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Resalta el enlace de la página actual. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón del menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la galería. */
+        .portada {
+            background: linear-gradient(135deg, #176337, #65bd78);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Da formato al título principal. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Centra el contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Da formato a los títulos de sección. */
+        .titulo-seccion {
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        /* Centra los textos descriptivos. */
+        .descripcion {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las imágenes en dos columnas. */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* Da estilo a cada tarjeta de la galería. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva la tarjeta cuando el cursor pasa sobre ella. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Establece el tamaño y ajuste de las imágenes. */
+        .tarjeta img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            background: var(--verde-claro);
+        }
+
+        /* Acomoda el texto debajo de cada imagen. */
+        .contenido {
+            padding: 22px;
+        }
+
+        /* Da formato al número de cada imagen. */
+        .numero {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al título de cada tarjeta. */
+        .contenido h3 {
+            color: var(--verde-oscuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Mejora la lectura de los textos. */
+        .contenido p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* Presenta la información final de la galería. */
+        .mensaje-final {
+            margin-top: 35px;
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Da formato al título del mensaje final. */
+        .mensaje-final h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al pie de página. */
+        footer {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Ajusta la navegación en pantallas medianas. */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            /* Muestra el botón del menú en celulares. */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Oculta los enlaces hasta abrir el menú. */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            /* Facilita la selección de los enlaces en celulares. */
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            /* Reduce el espacio de la portada. */
+            .portada {
+                padding: 45px 18px;
+            }
+
+            /* Coloca las tarjetas en una sola columna. */
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta la altura de las imágenes para celulares. */
+            .tarjeta img {
+                height: 230px;
+            }
+
+            /* Reduce el tamaño del título. */
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            /* Reduce los espacios del contenido. */
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+</style></head>
+<body>
+<header class="barra"><a class="logo" href="inicio.html">Edu<span>Sex</span></a><button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <ul class="menu" id="nav-links">
+
+                <li><a href="inicio.html">Embarazo adolescente</a></li>
+                <li><a href="metodos.html">Métodos <br> anticonceptivos</a></li>
+                <li><a href="mitos.html" >Mitos y realidades</a></li>
+                <li><a href="centros.html">Centros de salud</a></li>
+                <li><a href="campañas.html" class="activo">Campañas</a></li>
+                <li><a href="orientacion.html">Chatbot</a></li>
+                <li><a href="galeria.html" >Galería</a></li>
+                <li><a href="cuestionario.html">Cuestionario</a></li>
+            </ul>
+             <a class="enlace-acceso" href="panel.html">Mi cuenta</a></nav>
+</header>
+<main class="pagina"><section class="cabecera-pagina"><span class="etiqueta">PARTICIPA E INFÓRMATE</span><h1>Campañas de <span>concientización</span></h1><p>Actividades escolares para promover información confiable, respeto y decisiones responsables.</p></section>
+<section class="panel-grid">
+<article class="panel-card"><h3><strong>Murales informativos</strong></h3><p>Compartir datos claros sobre prevención del embarazo adolescente, derechos y redes de apoyo.</p><p><strong>Materiales:</strong> cartulinas, marcadores e información de fuentes oficiales.</p></article>
+<article class="panel-card"><h3><strong>Feria informativa</strong></h3><p>Instalar módulos escolares para explicar métodos anticonceptivos, prevención de ITS y servicios de salud.</p><p><strong>Materiales:</strong> folletos, fichas informativas y material visual.</p></article>
+<article class="panel-card"><h3><strong>Teatro escolar</strong></h3><p>Representar situaciones cotidianas sobre presión social, comunicación, consentimiento y toma de decisiones.</p><p><strong>Materiales:</strong> guion, accesorios sencillos y espacio de presentación.</p></article>
+<article class="panel-card"><h3><strong>Campaña digital</strong></h3><p>Publicar mensajes breves que orienten a consultar fuentes confiables y pedir apoyo a personal capacitado.</p><p><strong>Materiales:</strong> computadora, diseños digitales y fuentes verificadas.</p></article>
+
+</section>
+<section class="info-centros">
+    <div class="aviso"><strong>Para más información:</strong><br><ul><li>
+                    <a
+                        href="https://www.gob.mx/salud/documentos/derechos-sexuales-y-reproductivos?state=published "
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Secretaria de salud: derechos sexuales y reproductivos 
+                    </a></ul></div>
+</section></main><script src="menu.js"></script></body></html>

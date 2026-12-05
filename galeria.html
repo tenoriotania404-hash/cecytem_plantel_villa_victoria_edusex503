@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galería de desarrolladores | EduSex</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /* Define los colores principales del sitio. */
+        :root {
+            --verde: #24864b;
+            --verde-oscuro: #176337;
+            --verde-claro: #e9f7ed;
+            --fondo: #f5fbf6;
+            --blanco: #ffffff;
+            --texto: #263b2d;
+            --gris: #657368;
+            --borde: #d8e9dc;
+        }
+
+        /* Elimina espacios predeterminados y ajusta los elementos. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Configura el estilo general de la página. */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* Da estilo a la barra de navegación. */
+        header {
+            background: var(--blanco);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Acomoda el logotipo y el menú. */
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Da formato al logotipo EduSex. */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Cambia el color de la palabra Sex. */
+        .logo span {
+            color: #7bbd67;
+        }
+
+        /* Acomoda los enlaces de navegación. */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        /* Da estilo a los enlaces del menú. */
+        .nav-links a {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        /* Resalta el enlace de la página actual. */
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: var(--verde);
+        }
+
+        /* Oculta el botón del menú en pantallas grandes. */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--verde);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Diseña la portada de la galería. */
+        .portada {
+            background: linear-gradient(135deg, #176337, #65bd78);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        /* Da formato al título principal. */
+        .portada h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        /* Limita el ancho del texto introductorio. */
+        .portada p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Centra el contenido principal. */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Da formato a los títulos de sección. */
+        .titulo-seccion {
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        /* Centra los textos descriptivos. */
+        .descripcion {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* Organiza las imágenes en dos columnas. */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* Da estilo a cada tarjeta de la galería. */
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 87, 45, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Eleva la tarjeta cuando el cursor pasa sobre ella. */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(24, 87, 45, 0.13);
+        }
+
+        /* Establece el tamaño y ajuste de las imágenes. */
+       .tarjeta img {
+            width: calc(100% - 38px);
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+
+    
+
+        /* Da formato al número de cada imagen. */
+        .numero {
+            display: inline-block;
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al título de cada tarjeta. */
+        .contenido h3 {
+            color: var(--verde-oscuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Mejora la lectura de los textos. */
+        .contenido p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* Presenta la información final de la galería. */
+        .mensaje-final {
+            margin-top: 35px;
+            background: var(--verde-claro);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Da formato al título del mensaje final. */
+        .mensaje-final h2 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* Da estilo al pie de página. */
+        footer {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Ajusta la navegación en pantallas medianas. */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+        }
+
+        /* Adapta el menú y las tarjetas a celulares. */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            /* Muestra el botón del menú en celulares. */
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Oculta los enlaces hasta abrir el menú. */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            /* Muestra los enlaces cuando el menú está abierto. */
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            /* Facilita la selección de los enlaces en celulares. */
+            .nav-links a {
+                display: block;
+                padding: 9px 5px;
+                font-size: 15px;
+            }
+
+            /* Reduce el espacio de la portada. */
+            .portada {
+                padding: 45px 18px;
+            }
+
+            /* Coloca las tarjetas en una sola columna. */
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta la altura de las imágenes para celulares. */
+
+            /* Reduce el tamaño del título. */
+            .titulo-seccion {
+                font-size: 25px;
+            }
+
+            /* Reduce los espacios del contenido. */
+            main {
+                padding: 25px 15px 45px;
+            }
+        }
+        .tarjeta {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow: hidden;
+        }
+
+
+        .contenido {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 25px;
+            gap: 12px;
+        }
+
+        .numero {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: #e8f5ed;
+            color: #267b59;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .contenido h1 {
+            width: 100%;
+            font-size: 32px;
+            line-height: 1.2;
+            margin: 0;
+            color: #193c30;
+            overflow-wrap: break-word;
+        }
+
+        .contenido p {
+            width: 100%;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+            color: #444;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Menú principal de navegación de EduSex. -->
+    <header>
+        <nav class="navbar">
+
+            <!-- Logotipo que dirige a la portada del sitio. -->
+            <a href="index.html" class="logo">
+                Edu<span>Sex</span>
+            </a>
+
+            <!-- Botón para abrir el menú en celulares. -->
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- Enlaces a las demás páginas del proyecto. -->
+            <ul class="menu" id="nav-links">
+
+                <li><a href="inicio.html">Embarazo adolescente</a></li>
+                <li><a href="metodos.html">Métodos <br> anticonceptivos</a></li>
+                <li><a href="mitos.html">Mitos y realidades</a></li>
+                <li><a href="centros.html">Centros de salud</a></li>
+                <li><a href="campañas.html">Campañas</a></li>
+                <li><a href="orientacion.html">Chatbot</a></li>
+                <li><a href="galeria.html" class="activo">Galería</a></li>
+                <li><a href="cuestionario.html">Cuestionario</a></li>
+            </ul>
+
+        <a class="enlace-acceso" href="panel.html">Mi cuenta</a></nav>
+    </header>
+
+
+
+    <!-- Contenido principal de la galería. -->
+    <main>
+
+        <!-- Introducción de la sección de imágenes. -->
+        <section>
+            <h2 class="titulo-seccion">Nuestro proyecto EduSex</h2>
+
+            <p class="descripcion">
+                Cada imagen representa una parte del proceso de elaboración
+                del proyecto, desde la creacion de diagramas  hasta
+                el diseño de las páginas y las pruebas que se hicieron.
+            </p>
+        </section>
+
+        <!-- Galería con seis imágenes y sus descripciones. -->
+        <section class="galeria">
+
+            <!-- Primera imagen: presentación del proyecto. -->
+           <article class="tarjeta">
+                <img
+                    src="boceto.jpeg"
+                    alt="Personas trabajando en un proyecto digital"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 1</span>
+
+                    <h3>Creación del boceto</h3>
+
+                    <p>
+                        En esta etapa se comenzó a definir cómo sería la página
+                        principal, dónde se colocarían los títulos, imágenes,
+                        botones y menús, así como las diferentes secciones que
+                        tendría el sitio. Esto permitió tener una idea más clara
+                        de cómo se vería el proyecto antes de comenzar a desarrollar
+                        el código.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Segunda imagen: organización del proyecto. -->
+            <article class="tarjeta">
+                <img
+                    src="flujo.jpeg"
+                    alt="Organización y planeación de un proyecto"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 2</span>
+
+                    <h3>Creación del diagrama de flujo</h3>
+
+                    <p>
+                       En esta etapa se comenzó investigando qué elementos eran necesarios para elaborar el diagrama de flujo del proyecto EduSex. Se analizaron los pasos y procesos que tendría que seguir el usuario al utilizar la página web, desde que ingresa hasta que accede a las diferentes secciones.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Tercera imagen: diseño visual del sitio. -->
+            <article class="tarjeta">
+                <img
+                    src="entidad-relacion.jpeg"
+                    alt="Computadora utilizada para desarrollar una página web"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 3</span>
+
+                    <h3>Creación del diagrama entidad-relación</h3>
+
+                    <p>En esta etapa se diseñó el diagrama entidad-relación del proyecto EduSex. Primero, se exploró el uso del programa que se utilizaría para realizarlo y se identificaron los elementos necesarios para organizar la información de la base de datos.
+
+Se trabajó en la identificación de las entidades, sus atributos y las llaves primarias y foráneas, así como las relaciones entre las diferentes tablas. Esto permitió comprender cómo se organizarían y conectarían los datos del sistema antes de implementar la base de datos.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Cuarta imagen: programación del sitio. -->
+            <article class="tarjeta">
+                <img
+                    src="haciendocodigo.jpeg"
+                    alt="Equipo colaborando en un proyecto tecnológico"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 4</span>
+
+                    <h3>Programación</h3>
+
+                    <p>
+
+Posteriormente, se comenzó con la creación del código del proyecto EduSex, utilizando HTML, CSS y JavaScript para transformar los bocetos realizados anteriormente en una página web funcional.
+
+Durante esta etapa se trabajó en la estructura de las páginas, el diseño visual, los colores, los botones y los diferentes apartados del sitio. También se comenzaron a programar las funciones interactivas para permitir que los usuarios pudieran navegar por la página y utilizar sus herramientas.
+
+De esta manera, las ideas que inicialmente se plasmaron en papel comenzaron a convertirse en el sitio web EduSex.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Quinta imagen: revisión de la información. -->
+            <article class="tarjeta">
+                <img
+                    src="estresados.jpeg"
+                    alt="Persona revisando información en una computadora"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 5</span>
+
+                    <h3>Mood: Estresados</h3>
+
+                    <p>
+                        A lo largo del desarrollo del proyecto hubo momentos de estrés y preocupación, ya que en algunas ocasiones no sabíamos cómo continuar o de qué manera resolver los problemas que se nos presentaban. Algunas actividades resultaron más complicadas de lo que esperábamos, especialmente al momento de programar y hacer que las diferentes funciones del sitio trabajaran correctamente.
+
+Sin embargo, como equipo buscamos soluciones, compartimos ideas y tratamos de apoyarnos para superar las dificultades. Aunque hubo momentos de frustración, seguimos trabajando para lograr que EduSex pudiera avanzar y cumplir con su objetivo.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Sexta imagen: resultado del trabajo realizado. -->
+            <article class="tarjeta">
+                <img
+                    src="prueba.jpeg"
+                    alt="Equipo colaborando en la realización de un proyecto"
+                    loading="lazy">
+
+                <div class="contenido">
+                    <span class="numero">Imagen 6</span>
+
+                    <h3>Resultado final y pruebas</h3>
+
+                    <p>
+                       Una vez finalizada la creación del proyecto EduSex, se obtuvo una página web con las diferentes secciones y funciones que se habían planeado desde el inicio. Sin embargo, antes de darlo por terminado, fue necesario realizar diversas pruebas para comprobar que todo funcionara correctamente.
+
+Durante esta etapa se revisó la navegación entre las páginas, el registro e inicio de sesión, el acceso de usuarios y administradores, la conexión con Supabase y el funcionamiento de los cuestionarios y las estadísticas. También se identificaron y corrigieron algunos errores que aparecieron durante las pruebas.
+
+Finalmente, estas revisiones permitieron mejorar el funcionamiento del sitio y comprobar que EduSex cumpliera con el objetivo para el que fue creado.
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Mensaje final sobre el propósito del proyecto. -->
+        <section class="mensaje-final">
+            <h2>Educar para tomar mejores decisiones</h2>
+
+            <p>
+                En EduSex buscamos orientar a los estudiantes mediante programas y recursos educativos que les permitan ampliar sus conocimientos sobre la salud sexual y la prevención del embarazo adolescente. Nuestro propósito es fomentar el aprendizaje, resolver dudas y promover decisiones responsables, recordando que siempre es importante buscar información confiable y orientación de profesionales de la salud.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Pie de página del sitio. -->
+    <footer class="pie">Proyecto Escolar Comunitario · EduSex Villa Victoria <span>Información educativa general</span></footer>
+
+    <!-- Controla la apertura y el cierre del menú en celulares. -->
+    <script>
+        // Obtiene el botón que permite abrir el menú.
+        const botonMenu = document.getElementById("menu-toggle");
+
+        // Obtiene la lista de enlaces de navegación.
+        const enlacesMenu = document.getElementById("nav-links");
+
+        // Cambia el estado del menú al presionar el botón.
+        botonMenu.addEventListener("click", () => {
+            // Muestra u oculta los enlaces.
+            const abierto = enlacesMenu.classList.toggle("mostrar");
+
+            // Actualiza el estado accesible del botón.
+            botonMenu.setAttribute("aria-expanded", abierto);
+
+            // Cambia el símbolo según el estado del menú.
+            botonMenu.textContent = abierto ? "✕" : "☰";
+        });
+
+        // Cierra el menú después de seleccionar una página.
+        enlacesMenu.querySelectorAll("a").forEach((enlace) => {
+            enlace.addEventListener("click", () => {
+                // Oculta los enlaces de navegación.
+                enlacesMenu.classList.remove("mostrar");
+
+                // Indica que el menú está cerrado.
+                botonMenu.setAttribute("aria-expanded", "false");
+
+                // Restablece el símbolo del botón.
+                botonMenu.textContent = "☰";
+            });
+        });
+    </script>
+    <script src="menu.js"></script>
+</body>
+</html>
